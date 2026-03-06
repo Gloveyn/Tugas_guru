@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelulusan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="body">
+
+<center>
+   <div class="inpt">
+    <input type="text" id="nama" placeholder="Nama"> <br><br>
+    <input type="text" id="kelas" placeholder="Kelas"><br><br>
+    <input type="number" id="nilai" placeholder="Nilai"><br><br>
+    
+    <button class="btn" onclick="campur()">Click</button>
+    <br><br>
+    
+    <h4>Hasilnya :</h4> <br>
+    <p id="output"></p>
+    </div>
+</center>
+
+    <script>
+       
+        let array = [];
+
+        function campur() {
+            let nama = document.getElementById("nama").value;
+            let kelas = document.getElementById("kelas").value;
+            let nilai = document.getElementById("nilai").value;
+            
+            
+            nilai = parseFloat(nilai);
+
+            
+            let siswa = {
+                nama : nama,
+                kelas : kelas,
+                nilai : nilai,
+
+
+                get info () {
+                    return `Nama : ${this.nama}, Kelas : ${this.kelas}, Nilai : ${this.nilai}`;
+                },
+                get status () {
+                    return `Kelulusan : ${this.nilai > 75 ? "Lulus" : "Tidak Lulus"}`;
+                }, 
+                get grade () {
+                   
+                   if (this.nilai >= 90 && this.nilai <= 100) {
+                        return "Grade : A";
+                   } else if (this.nilai >= 85 && this.nilai < 90) {
+                        return "Grade : B";
+                   } else if (this.nilai >= 75 && this.nilai < 85) {
+                        return "Grade : C";
+                   } else {
+                        return "Grade : D";
+                   }
+                }
+            };
+            
+            
+            array.push(siswa);
+        
+            
+            let hasil = "";
+
+            array.forEach(siswa => {
+                hasil += `${siswa.info}\n` +
+                         `${siswa.status}\n` +
+                         `${siswa.grade}\n`; 
+            });
+
+           
+            document.getElementById("output").innerHTML = hasil;
+
+            document.getElementById("nama").value = "";
+            document.getElementById("kelas").value = "";
+            document.getElementById("nilai").value = "";
+        }
+    </script>
+</body>
+</html>
